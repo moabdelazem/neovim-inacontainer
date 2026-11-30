@@ -11,6 +11,10 @@ end
 vim.filetype.add({ pattern = { [".*%.ya?ml"] = { playbook, { priority = 10 } } } })
 
 return {
+  -- Theme: gruvbox.
+  { "ellisonleao/gruvbox.nvim", priority = 1000, opts = {} },
+  { "LazyVim/LazyVim", opts = { colorscheme = "gruvbox" } },
+
   -- Dashboard ASCII art: change it here.
   {
     "folke/snacks.nvim",
