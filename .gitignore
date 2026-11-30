@@ -1,0 +1,12 @@
+# exported images
+*.tar
+*.tar.gz
+
+# build logs
+*.log
+
+# editor leftovers
+*.swp
+*.swo
+*~
+.DS_Store
