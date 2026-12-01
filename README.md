@@ -77,7 +77,6 @@ Save and quit with `:wqa`.
 - LazyVim defaults, with the startup update check turned off
 - Bash: `bash-language-server`, `shellcheck`, `shfmt`
 - YAML: `yaml-language-server`
-- Ansible: `ansible-language-server`, `ansible-lint`, collections `ansible.posix` and `community.general`
 - Python: `pyright`, `ruff`
 - Lua: `lua-language-server`, `stylua`
 - Treesitter parsers, `ripgrep`, `fd`, `lazygit`

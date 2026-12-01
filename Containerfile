@@ -25,18 +25,12 @@ RUN git config --system --add safe.directory '*' \
  # servers may be offline: no background update checks
  && perl -0pi -e 's/(checker\s*=\s*\{\s*enabled\s*=\s*)true/${1}false/' /nvi/config/nvim/lua/config/lazy.lua
 
-# ansible-lint's own venv (installed by Mason) also holds ansible itself.
-ENV PATH=$PATH:/nvi/data/nvim/mason/packages/ansible-lint/venv/bin \
-    ANSIBLE_HOME=/nvi/cache/ansible
-
 COPY config/ /nvi/config/nvim/
 COPY bake.lua /tmp/bake.lua
 
 # Bake plugins, parsers and language servers so nothing is downloaded at runtime.
 RUN nvim --headless "+Lazy! sync" +qa \
  && nvim --headless "+luafile /tmp/bake.lua" \
- # common collections, so offline linting can resolve their modules
- && ansible-galaxy collection install -p /usr/share/ansible/collections ansible.posix community.general \
  && rm -rf /nvi/cache /nvi/.npm /nvi/.cache \
  # keep the copy outside /nvi, where the bind mount can't hide it
  && mkdir /opt/nvi && mv /nvi/config /nvi/data /opt/nvi/

@@ -11,7 +11,6 @@ local ok, err = xpcall(function()
     "bash-language-server", "shellcheck", "shfmt",
     "lua-language-server", "stylua", "tree-sitter-cli",
     "yaml-language-server",
-    "ansible-language-server", "ansible-lint",
     "pyright", "ruff",
   }
   for _, name in ipairs(tools) do
