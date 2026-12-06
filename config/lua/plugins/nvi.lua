@@ -1,7 +1,6 @@
 return {
-  -- Theme: gruvbox.
-  { "ellisonleao/gruvbox.nvim", priority = 1000, opts = {} },
-  { "LazyVim/LazyVim", opts = { colorscheme = "gruvbox" } },
+  -- Theme: Magus (config/colors/magus.lua, from github.com/cetanu/dotfiles).
+  { "LazyVim/LazyVim", opts = { colorscheme = "magus" } },
 
   -- Dashboard ASCII art: change it here.
   {
